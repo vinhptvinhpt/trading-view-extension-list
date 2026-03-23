@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Generate Extension Icons</title>
+  <style>
+    body { background: #131722; color: #d1d4dc; font-family: sans-serif; padding: 32px; }
+    canvas { display: none; }
+    .links { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+    a { color: #2962ff; font-size: 15px; }
+    p { margin-bottom: 16px; color: #787b86; }
+  </style>
+</head>
+<body>
+  <h2>TV Watchlist Pro — Icon Generator</h2>
+  <p>Open this file in Chrome, then download the three icons below.<br>
+     Place them in the <code>icons/</code> folder next to this file.</p>
+  <div class="links" id="links"></div>
+  <canvas id="c"></canvas>
+
+  <script>
+    const canvas = document.getElementById('c');
+    const ctx    = canvas.getContext('2d');
+    const sizes  = [16, 48, 128];
+
+    function drawIcon(size) {
+      canvas.width  = size;
+      canvas.height = size;
+      ctx.clearRect(0, 0, size, size);
+
+      // Background rounded rect
+      const r = size * 0.18;
+      ctx.fillStyle = '#1e222d';
+      ctx.beginPath();
+      ctx.roundRect(0, 0, size, size, r);
+      ctx.fill();
+
+      // Bar chart bars (matching the SVG in the extension header)
+      ctx.fillStyle = '#2962ff';
+      const p = size * 0.1;
+      const barW = (size - p * 2) / 4 * 0.6;
+      const gap  = (size - p * 2) / 4;
+
+      const bars = [
+        { x: p + gap * 0,           h: size * 0.45 },
+        { x: p + gap * 1,           h: size * 0.60 },
+        { x: p + gap * 2,           h: size * 0.80 },
+        { x: p + gap * 3,           h: size * 0.65 },
+      ];
+
+      for (const bar of bars) {
+        const bh = bar.h;
+        const by = size - p - bh;
+        const br = Math.max(1, barW * 0.25);
+        ctx.beginPath();
+        ctx.roundRect(bar.x, by, barW, bh, br);
+        ctx.fill();
+      }
+    }
+
+    const links = document.getElementById('links');
+    for (const size of sizes) {
+      drawIcon(size);
+      const dataUrl = canvas.toDataURL('image/png');
+      const a = document.createElement('a');
+      a.href     = dataUrl;
+      a.download = `icon${size}.png`;
+      a.textContent = `⬇ Download icon${size}.png`;
+      links.appendChild(a);
+    }
+  </script>
+</body>
+</html>

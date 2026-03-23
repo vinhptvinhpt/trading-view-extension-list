@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "TV Watchlist Pro",
+  "version": "1.0.0",
+  "description": "Unlimited custom watchlists for TradingView, stored locally.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "sidePanel",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.tradingview.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.tradingview.com/chart/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "TV Watchlist Pro"
+  }
+}

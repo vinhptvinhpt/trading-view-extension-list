@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TV Watchlist Pro</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-logo">
+        <svg class="header-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="11" width="3" height="8" rx="1" fill="#2962ff"/>
+          <rect x="6" y="7"  width="3" height="12" rx="1" fill="#2962ff"/>
+          <rect x="11" y="3" width="3" height="16" rx="1" fill="#2962ff"/>
+          <rect x="16" y="6" width="3" height="13" rx="1" fill="#2962ff"/>
+        </svg>
+        <span class="header-title">TV Watchlist Pro</span>
+      </div>
+    </header>
+
+    <!-- Watchlist Selector Bar -->
+    <div class="watchlist-bar">
+      <select id="watchlist-select" class="watchlist-select" title="Switch watchlist"></select>
+      <button id="btn-new-list"    class="btn-icon" title="New watchlist">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 3a.75.75 0 0 1 .75.75v3.5h3.5a.75.75 0 0 1 0 1.5h-3.5v3.5a.75.75 0 0 1-1.5 0v-3.5h-3.5a.75.75 0 0 1 0-1.5h3.5v-3.5A.75.75 0 0 1 8 3z"/></svg>
+      </button>
+      <button id="btn-rename-list" class="btn-icon" title="Rename watchlist">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M11.013 2.513a1.75 1.75 0 0 1 2.475 2.474L5.765 12.71a2.75 2.75 0 0 1-1.18.707l-2.528.727a.25.25 0 0 1-.309-.309l.727-2.528a2.75 2.75 0 0 1 .707-1.18l7.831-7.614zm1.414 1.06a.25.25 0 0 0-.354 0L4.342 11.39a1.25 1.25 0 0 0-.32.536l-.464 1.614 1.614-.464a1.25 1.25 0 0 0 .536-.32l7.817-7.731a.25.25 0 0 0 0-.354l-.078-.098z"/></svg>
+      </button>
+      <button id="btn-delete-list" class="btn-icon btn-icon--danger" title="Delete watchlist">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.5 1.75a.25.25 0 0 1 .25-.25h2.5a.25.25 0 0 1 .25.25V3h-3V1.75zm4.5 0V3h2.25a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1 0-1.5H5V1.75C5 .784 5.784 0 6.75 0h2.5C10.216 0 11 .784 11 1.75zM4.496 6.559a.75.75 0 1 0-1.492.12l.549 6.773A1.75 1.75 0 0 0 5.298 15h5.404a1.75 1.75 0 0 0 1.745-1.548l.549-6.773a.75.75 0 1 0-1.492-.12l-.549 6.773a.25.25 0 0 1-.249.221H5.298a.25.25 0 0 1-.249-.221L4.496 6.56z"/></svg>
+      </button>
+    </div>
+
+    <!-- Rename Input (hidden by default) -->
+    <div id="rename-bar" class="rename-bar hidden">
+      <input id="rename-input" class="rename-input" type="text" placeholder="New watchlist name…" />
+      <button id="btn-rename-confirm" class="btn-primary btn-small">Save</button>
+      <button id="btn-rename-cancel"  class="btn-secondary btn-small">Cancel</button>
+    </div>
+
+    <!-- Add Symbol Bar -->
+    <div class="add-symbol-bar">
+      <input
+        id="symbol-input"
+        class="symbol-input"
+        type="text"
+        placeholder="e.g. BINANCE:BTCUSDT"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button id="btn-add-symbol" class="btn-primary">Add</button>
+    </div>
+
+    <!-- Symbol Count -->
+    <div class="list-meta">
+      <span id="symbol-count" class="symbol-count">0 symbols</span>
+    </div>
+
+    <!-- Symbol List -->
+    <ul id="symbol-list" class="symbol-list"></ul>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="empty-state hidden">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4"  y="28" width="8"  height="16" rx="2" fill="#2962ff" opacity=".4"/>
+        <rect x="14" y="20" width="8"  height="24" rx="2" fill="#2962ff" opacity=".6"/>
+        <rect x="24" y="10" width="8"  height="34" rx="2" fill="#2962ff" opacity=".8"/>
+        <rect x="34" y="16" width="8"  height="28" rx="2" fill="#2962ff"/>
+      </svg>
+      <p>No symbols yet.<br/>Add one above to get started.</p>
+    </div>
+
+    <!-- Toast Message -->
+    <div id="toast" class="toast hidden"></div>
+
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
